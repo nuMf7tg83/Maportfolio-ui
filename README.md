@@ -20,7 +20,7 @@ npm run check && npm run build
 
 ## Deploy (one-time setup)
 
-1. Find this repo's OIDC subject. It is normally `repo:nuMf7tg83/Maportfolio-ui:ref:refs/heads/main`, but some repos use a format that includes IDs. Check with `gh api repos/nuMf7tg83/Maportfolio-ui/actions/oidc/customization/sub` and [GitHub's OIDC docs](https://docs.github.com/en/actions/reference/security/oidc). It is case-sensitive.
+1. This repo's OIDC subject is `repo:nuMf7tg83@373939905/Maportfolio-ui@1513049025:ref:refs/heads/main`. Repositories created after July 15, 2026 include the owner and repository IDs ([GitHub's OIDC docs](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims)). It is case-sensitive, and it changes if the repo is renamed or transferred.
 2. Open AWS CloudShell in **us-east-1** (no local AWS keys needed) and run, with your own email:
 
    ```sh
@@ -31,7 +31,7 @@ npm run check && npm run build
      --template-file infra/template.yaml \
      --capabilities CAPABILITY_IAM \
      --parameter-overrides \
-       GitHubSubject='repo:nuMf7tg83/Maportfolio-ui:ref:refs/heads/main' \
+       GitHubSubject='repo:nuMf7tg83@373939905/Maportfolio-ui@1513049025:ref:refs/heads/main' \
        BudgetEmail='YOU@EXAMPLE.COM'
    ```
 
