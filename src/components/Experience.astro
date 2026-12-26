@@ -1,0 +1,19 @@
+---
+import { experience } from '../data/site';
+---
+{experience.length > 0 && (
+  <section id="experience" aria-labelledby="experience-heading">
+    <h2 id="experience-heading">Experience</h2>
+    <ol class="timeline">
+      {experience.map((job) => (
+        <li>
+          <h3>{job.role}, {job.company}</h3>
+          <p class="muted">{job.start} – {job.end ?? 'Present'}</p>
+          {job.highlights.length > 0 && (
+            <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

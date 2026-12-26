@@ -1,0 +1,11 @@
+---
+import { profile } from '../data/site';
+---
+<section id="contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Contact</h2>
+  <p class="actions">
+    {profile.email && <a class="button primary" href={`mailto:${profile.email}`}>Email</a>}
+    {profile.linkedinUrl && <a class="button" href={profile.linkedinUrl}>LinkedIn</a>}
+    {profile.githubUrl && <a class="button" href={profile.githubUrl}>GitHub</a>}
+  </p>
+</section>

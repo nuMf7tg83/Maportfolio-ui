@@ -1,0 +1,28 @@
+---
+import { projects } from '../data/site';
+import Tags from './Tags.astro';
+
+const sorted = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured));
+---
+{sorted.length > 0 && (
+  <section id="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Projects</h2>
+    <div class="grid">
+      {sorted.map((p) => (
+        <article class:list={['card', { featured: p.featured }]}>
+          <h3>{p.title}</h3>
+          <p><strong>Problem:</strong> {p.problem}</p>
+          <p><strong>Solution:</strong> {p.solution}</p>
+          {p.outcome && <p><strong>Outcome:</strong> {p.outcome}</p>}
+          <Tags items={p.tech} />
+          {(p.repoUrl || p.liveUrl) && (
+            <p class="links">
+              {p.repoUrl && <a href={p.repoUrl}>Code<span class="sr-only"> for {p.title}</span></a>}
+              {p.liveUrl && <a href={p.liveUrl}>Live site<span class="sr-only"> for {p.title}</span></a>}
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+)}

@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import { profile, currentWork, projects, skills, experience } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+
+const nav = [
+  { id: 'about', label: 'About', show: true },
+  { id: 'current-work', label: 'Current work', show: currentWork.length > 0 },
+  { id: 'projects', label: 'Projects', show: projects.length > 0 },
+  { id: 'skills', label: 'Skills', show: skills.length > 0 },
+  { id: 'experience', label: 'Experience', show: experience.length > 0 },
+  { id: 'contact', label: 'Contact', show: true },
+].filter((item) => item.show);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="wrap" aria-label="Main">
+        <ul>
+          {nav.map((item) => <li><a href={`/#${item.id}`}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p class="wrap">© {new Date().getFullYear()} {profile.name}</p>
+    </footer>
+  </body>
+</html>

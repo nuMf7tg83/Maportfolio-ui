@@ -1,0 +1,19 @@
+---
+import { skills } from '../data/site';
+import Tags from './Tags.astro';
+
+const groups = skills.filter((group) => group.items.length > 0);
+---
+{groups.length > 0 && (
+  <section id="skills" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Skills</h2>
+    <div class="grid">
+      {groups.map((group) => (
+        <div>
+          <h3>{group.category}</h3>
+          <Tags items={group.items} />
+        </div>
+      ))}
+    </div>
+  </section>
+)}

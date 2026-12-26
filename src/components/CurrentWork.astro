@@ -1,0 +1,20 @@
+---
+import { currentWork } from '../data/site';
+import Tags from './Tags.astro';
+---
+{currentWork.length > 0 && (
+  <section id="current-work" aria-labelledby="current-work-heading">
+    <h2 id="current-work-heading">Current work</h2>
+    <div class="grid">
+      {currentWork.map((item) => (
+        <article class="card">
+          <h3>{item.title}</h3>
+          <p class="status">{item.status}</p>
+          <p>{item.summary}</p>
+          <Tags items={item.tech} />
+          {item.url && <p class="links"><a href={item.url}>More<span class="sr-only"> about {item.title}</span></a></p>}
+        </article>
+      ))}
+    </div>
+  </section>
+)}

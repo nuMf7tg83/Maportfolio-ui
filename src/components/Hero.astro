@@ -1,0 +1,18 @@
+---
+import { profile } from '../data/site';
+---
+<div class="hero">
+  <h1>{profile.name}</h1>
+  <p class="hero-title">{profile.title}</p>
+  <p class="hero-tagline">{profile.tagline}</p>
+  {profile.location && <p class="muted">{profile.location}</p>}
+  <p class="actions">
+    {profile.githubUrl && <a class="button primary" href={profile.githubUrl}>GitHub</a>}
+    {profile.linkedinUrl && <a class="button" href={profile.linkedinUrl}>LinkedIn</a>}
+    {profile.resumePath && <a class="button" href={profile.resumePath}>Resume (PDF)</a>}
+  </p>
+</div>
+<section id="about" aria-labelledby="about-heading">
+  <h2 id="about-heading">About</h2>
+  <p class="prose">{profile.about}</p>
+</section>
